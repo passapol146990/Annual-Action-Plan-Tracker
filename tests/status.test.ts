@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeStatus, expectedProgress, sortBySeverity, withStatus, type ProjectWithStatus } from '@/lib/status';
-import { STATUS_THRESHOLDS } from '@/config/defaults';
+import { computeStatus, expectedProgress, sortBySeverity, withStatus, type ProjectWithStatus, type StatusThresholds } from '@/lib/status';
 
 /** วันที่อ้างอิงสำหรับเทสต์ (เที่ยงคืน local) */
 const d = (iso: string) => {
@@ -89,7 +88,7 @@ describe('computeStatus', () => {
   });
 
   it('ทำงานตามเกณฑ์ที่ส่งเข้ามาแทน (ไม่ผูกกับ config ตายตัว)', () => {
-    const strict: typeof STATUS_THRESHOLDS = { risk: 5, late: 10 };
+    const strict: StatusThresholds = { risk: 5, late: 10 };
     // 1 ต.ค. → 31 ม.ค. expected 43.4 ; จริง 40 → diff 3.4 < 5 → onTrack ในเกณฑ์ปกติ
     expect(computeStatus({ progress: 40, startDate: '2026-10-10', endDate: '2027-01-31' }, t, strict)).toBe('onTrack');
     // จริง 35 → diff 8.4 > 5, < 10 → atRisk
